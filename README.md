@@ -8,6 +8,19 @@ Fiesta Online server operations tool — a REST API that connects to the game's 
 dotnet run --project src/OPTool/OPTool.csproj
 ```
 
+## Protocol reference (generated locally)
+
+The WorldManager opcode / struct dumps this tool was built against are **not shipped** (they are derived from the
+game's PDBs). Generate them from your own `WorldManager.pdb` into the gitignored `docs/extracted/`:
+
+```bash
+llvm-pdbutil dump -types WorldManager.pdb > wm-types.txt        # llvm-pdbutil ships with LLVM
+./tools/extract-pdb-protocol.sh wm-types.txt docs/extracted/worldmanager
+```
+
+(`tools/extract-pdb-protocol.py` / `.csx` do the same without bash.) The output is `department-index.md`, `enums/`,
+`structs/`, `all-enums.txt`, `all-structs.txt`.
+
 ## Docker
 
 ```bash
